@@ -4,6 +4,7 @@ import cors from "cors";
 import dotenv from "dotenv";
 import mongoose from "mongoose";
 import userRoutes from "./routes/user-routes";
+import expenseRoutes from "./routes/expense-routes";
 
 dotenv.config();
 
@@ -29,3 +30,5 @@ app.listen(PORT, () => {
 });
 
 app.use("/api/users", userRoutes);
+
+app.use("/api/expenses", expenseRoutes);

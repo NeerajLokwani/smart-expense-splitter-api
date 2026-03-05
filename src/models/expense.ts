@@ -25,7 +25,20 @@ const expenseSchema = new mongoose.Schema(
       type: String,
       enum: ["equal", "percentage"],
       default: "equal"
-    }
+    },
+    balances: [
+      {
+        from: {
+          type: mongoose.Schema.Types.ObjectId,
+          ref: "User"
+        },
+        to: {
+          type: mongoose.Schema.Types.ObjectId,
+          ref: "User"
+        },
+        amount: Number
+      }
+    ]
   },
   { timestamps: true }
 );
